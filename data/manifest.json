@@ -1,10 +1,10 @@
 {
-  "version": "init_v8.3",
-  "source": "pending_first_action_run",
-  "note": "請到 GitHub Actions 手動執行一次 Update HSI Research Data 以生成 data/hsi_1d.csv",
-  "updated_at_utc": null,
-  "first_bar_date": null,
-  "latest_bar_date": null,
-  "rows": 0,
-  "oi_rows": 0
+  "version": "gh_20261228_1402",
+  "source": "yahoo_finance_spot_proxy",
+  "note": "OHLCV 由 GitHub Actions 自動抓取 ^HSI 日線；OI 與結算價由 data/hkex_hsi_oi.csv 按日期嚴格合併（不補 0）",
+  "updated_at_utc": "2026-12-28T14:02:55Z",
+  "first_bar_date": "2024-12-30",
+  "latest_bar_date": "2026-12-28",
+  "rows": 492,
+  "oi_rows": 39
 }
