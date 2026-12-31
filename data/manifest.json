@@ -1,10 +1,11 @@
 {
-  "version": "gh_20261231_1113",
-  "source": "yahoo_finance_spot_proxy",
-  "note": "OHLCV 由 GitHub Actions 自動抓取 ^HSI 日線；OI 與結算價由 data/hkex_hsi_oi.csv 按日期嚴格合併（不補 0）",
-  "updated_at_utc": "2026-12-31T11:13:31Z",
+  "version": "gh_20261231_1426",
+  "source": "yahoo_finance_spot_proxy+hkex_dmstat",
+  "note": "OHLCV 由 GitHub Actions 抓取 ^HSI 日線；OI 與結算價自動抓取 HKEX hsif 日報 (mode=total) 並合併 data/hkex_hsi_oi.csv（不補 0）",
+  "updated_at_utc": "2026-12-31T14:26:42Z",
   "first_bar_date": "2024-12-31",
   "latest_bar_date": "2026-12-31",
   "rows": 494,
-  "oi_rows": 304
+  "oi_rows": 308,
+  "hkex_auto_fetched": 4
 }
