@@ -128,6 +128,13 @@ def parse_hkex_hsif_report(raw_html: str, ref_close: float | None = None) -> dic
 
             # Find settlement price candidate: numeric token closest to ref_close (within +-8%)
             # or a 5-digit price in [10000, 45000] excluding the trailing volume/OI/OI-change tokens
+            # HKEX欄位嚴格位置: [AHT開高低收量][日市開高低量 結算 變動][合約高低 量 OI OI變]
+            # 結算價 = tokens[9]; 合約高低(tokens[11],tokens[12])絕不可當結算
+            if len(tokens) >= 16:
+                _sv = float(tokens[9].replace(",", ""))
+                contracts.append({"code": code, "oi": oi_int,
+                                  "settle": _sv if 10000 <= _sv <= 45000 else None})
+                continue
             price_candidates = []
             for tok in tokens[:-3]:
                 if tok.startswith("+") or tok.startswith("-"):

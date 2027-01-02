@@ -1008,7 +1008,14 @@
           lastUpdateUtc = new Date(maxUpdMs).toISOString();
           updateLagMinutes = Math.max(0, Math.floor((nowMs - maxUpdMs) / 60000));
         }
-        if (barLagMinutes > thresholdMins) {
+        const _hkHol = new Set(["2026-01-01","2026-02-17","2026-02-18","2026-02-19","2026-04-03","2026-04-06","2026-04-07","2026-05-01","2026-05-25","2026-06-19","2026-07-01","2026-09-26","2026-10-01","2026-10-19","2026-12-25","2026-12-26","2027-01-01","2027-02-06","2027-02-08","2027-02-09","2027-03-26","2027-03-29","2027-04-05","2027-05-01","2027-05-13","2027-06-09","2027-07-01","2027-09-16","2027-10-01","2027-10-08","2027-12-25","2027-12-27"]);
+        let _effThresh = thresholdMins, _d = new Date(latest.tsMs);
+        for (let i = 0; i < 10; i++) {
+          _d = new Date(_d.getTime() + 86400000);
+          const _ds = _d.toISOString().slice(0, 10), _wd = _d.getUTCDay();
+          if (_wd === 0 || _wd === 6 || _hkHol.has(_ds)) _effThresh += 1440; else break;
+        }
+        if (barLagMinutes > _effThresh) {
           isStale = true;
           staleReason = `最新 K 線為 ${formatHkt(latest.timestampUtc)}，與目前時間相差 ${barLagMinutes.toLocaleString()} 分鐘（閾值 ${thresholdMins} 分鐘）`;
         }
@@ -7075,7 +7082,15 @@
       },
       exportBacktestJson() {
         if (!state.lastBacktest) { showToast("尚未執行回測", "warn"); return; }
-        const blob = new Blob([JSON.stringify(state.lastBacktest, null, 2)], { type: "application/json;charset=utf-8;" });
+        let _txt;
+        try {
+          const _seen = new WeakSet();
+          _txt = JSON.stringify(state.lastBacktest, (k, v) => {
+            if (v && typeof v === "object") { if (_seen.has(v)) return undefined; _seen.add(v); }
+            return v;
+          }, 2);
+        } catch (e) { showToast("匯出失敗：" + e.message, "warn"); return; }
+        const blob = new Blob([_txt], { type: "application/json;charset=utf-8;" });
         const a = document.createElement("a");
         a.href = URL.createObjectURL(blob);
         a.download = `backtest-${state.symbol}-${state.selectedStrategy}-${hktDateOnlyFmt.format(new Date())}.json`;
