@@ -6192,7 +6192,8 @@
         grid: { vertLines: { color: "#1a243b" }, horzLines: { color: "#1a243b" } },
         crosshair: { mode: 1 },
         rightPriceScale: { borderColor: "#23304a" },
-        timeScale: { borderColor: "#23304a", timeVisible: state.timeframe !== "1d" },
+        timeScale: { borderColor: "#23304a", timeVisible: state.timeframe !== "1d",
+          fixLeftEdge: true, fixRightEdge: true, rightOffset: 5, minBarSpacing: 0.5 },
         localization: {
           timeFormatter: (tsSec) => formatHktShort(new Date(tsSec * 1000).toISOString())
         }
